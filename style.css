@@ -110,6 +110,7 @@ a:focus-visible {
 }
 
 .intro .body > p:not(.lede) { max-width: 38rem; color: var(--muted); }
+.intro .body > p:not(.lede) + p { margin-top: 0.75rem; }
 
 /* Work ledger */
 .job {

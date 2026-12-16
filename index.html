@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Solaiman Jawad</title>
-<meta name="description" content="Solaiman Jawad, software engineer. Founding engineer at MyHiringSpace, previously AWS. Work history, projects, resume and contact.">
+<meta name="description" content="Solaiman Jawad, backend engineer in Erfurt, Germany. Founding engineer at MyHiringSpace, previously AWS Network Load Balancing and API Gateway.">
 <meta property="og:title" content="Solaiman Jawad">
-<meta property="og:description" content="Software engineer. Founding engineer at MyHiringSpace, previously AWS.">
+<meta property="og:description" content="Backend engineer. Founding engineer at MyHiringSpace, previously AWS.">
 <meta property="og:type" content="website">
 <link rel="icon" href="initials.ico">
 <link rel="preload" href="fonts/ps-reg.woff2" as="font" type="font/woff2" crossorigin>
@@ -32,8 +32,9 @@
   <div class="row intro">
     <p class="label" aria-hidden="true"></p>
     <div class="body">
-      <p class="lede">Software engineer. Founding engineer at MyHiringSpace since October&nbsp;2025, and before that at Amazon Web Services on Network Load Balancing and API&nbsp;Gateway.</p>
-      <p>I studied computational mathematics at Waterloo. On the side I build small services and run them myself; the two below are live on one Arm server, and one of them monitors the other.</p>
+      <p class="lede">Backend engineer in Erfurt, Germany. Founding engineer at MyHiringSpace since October&nbsp;2025, and before that almost two years at Amazon Web Services on Network Load Balancing and API&nbsp;Gateway.</p>
+      <p>Most of what I&rsquo;ve built is about making systems safe to change: canaries that stop a bad deploy before it spreads, a region build that went from 32 days of manual steps to 4 hours, and an evaluation framework that tells us whether a change to an LLM product made search better or worse.</p>
+      <p>I studied computational mathematics at Waterloo. On the side I build small services and run them myself; the two below are live on one free Arm server, and one of them monitors the other. I&rsquo;m looking for backend or infrastructure roles in Germany where the working language is English.</p>
     </div>
   </div>
 
@@ -45,37 +46,44 @@
           <p class="dates"><span>Oct 2025</span> <span class="to">to</span> <span>now</span></p>
           <div class="who"><h3>MyHiringSpace</h3><p>Founding Software Engineer, remote</p></div>
           <div class="what">
-            <p>I built the product, an LLM-driven candidate retrieval platform: it sources candidates, scores them against the role, surfaces contact details and tracks each one through the hiring pipeline. I own the technical roadmap and the platform architecture, and took it from the first commit to paying customers.</p>
-            <p>I designed the evaluation framework for search quality, and used it to cut LLM cost per search by 74% while prompt optimization offset keyword degradation and improved overall accuracy.</p>
+            <p>MyHiringSpace is a hiring platform: teams post jobs, manage applicants and go out and find candidates. I was the first engineer and built the product from the first commit. It finds candidates, scores each one against the role, surfaces how to reach them and tracks them through the pipeline. I own the architecture and the technical roadmap, and took it to paying customers.</p>
+            <p>With an LLM product, any change to a model or a prompt can quietly make results worse. So before optimizing anything, I built a framework that measures search quality, and changes go through it. That&rsquo;s how LLM cost per search came down 74% while overall accuracy went up.</p>
           </div>
         </li>
         <li class="job">
           <p class="dates"><span>Jan 2023</span> <span class="to">to</span> <span>Oct 2024</span></p>
           <div class="who"><h3>Amazon Web Services</h3><p>Software Development Engineer</p></div>
           <div class="what">
-            <p><span class="runin">Network Load Balancing.</span> Connectivity canaries that expose availability metrics and measure the dataplane&rsquo;s config propagation path; they cut the blast radius of new deployments by 13%. Capacity placement controls that let resource deallocation run concurrently and safely. Packet capture tooling on the dataplane routing processes for live traffic analysis.</p>
-            <p><span class="runin">API Gateway.</span> Automated the regional service build with chained workflows, CDK and the retirement of several disaster runbooks: 32 days of manual work became 4 hours. Cache prewarming and exponential jitter on fleet records cut peak transactions by 28% during table rollover.</p>
+            <p><span class="runin">Network Load Balancing.</span> Network Load Balancer is AWS&rsquo;s layer-4 load balancer. It runs on Hyperplane, the same platform behind NAT Gateway and PrivateLink. A customer&rsquo;s change only counts once it reaches the dataplane, so I built connectivity canaries that test that path continuously from the outside and publish availability and propagation metrics. Deployments roll back automatically when the canaries fail, and the blast radius of new deployments dropped 13%.</p>
+            <p>The dataplane processes packets with DPDK, which bypasses the kernel, so tcpdump can&rsquo;t see the traffic. I added packet capture to the main routing process so operators can inspect live traffic during an investigation. Deallocating capacity used to happen one server at a time, so I built placement controls that let it run concurrently and safely.</p>
+            <p><span class="runin">API Gateway.</span> API Gateway is a Tier&nbsp;1 AWS service, and every new region has to build it. That used to take an engineer 32 days of manual steps. I chained the steps into workflows, moved the resources still built by hand into CDK, and turned several of our disaster runbooks, the manual procedures for when the service fails, into automation. A region build now takes 4 hours.</p>
+            <p>The service keeps records for its fleet in tables that roll over, and at each rollover the whole fleet hit the new table at once and got throttled. I prewarmed the cache before the switch and added exponential jitter to spread the requests out, which cut peak transactions 28%.</p>
           </div>
         </li>
         <li class="job">
           <p class="dates"><span>Sep 2022</span> <span class="to">to</span> <span>Dec 2022</span></p>
           <div class="who"><h3>Hivestack</h3><p>Junior Software Developer, Campaigns</p></div>
-          <div class="what"><p>Moved the ad campaign API&rsquo;s runtime operations onto background workers through job queues, and remodeled vendors and products so deals could be grouped by location.</p></div>
+          <div class="what"><p>Hivestack ran a programmatic marketplace for ads on digital screens in public places; Perion bought it in 2024 for $100M. I was on the Campaigns team, on the buying side. Some campaign API calls did expensive work before responding, so I moved that work onto background workers behind a job queue, and the API now answers right away. I also changed how deals relate to sites, so one deal can cover screens in several locations.</p></div>
         </li>
         <li class="job">
           <p class="dates"><span>Sep 2021</span> <span class="to">to</span> <span>Apr 2022</span></p>
           <div class="who"><h3>Alida</h3><p>Software Development Intern, Touchpoint Microsurveys</p></div>
-          <div class="what"><p>Page templates that add actions to adverts; engagement went up 6%.</p></div>
+          <div class="what"><p>Alida (formerly Vision Critical) makes customer-feedback software. Touchpoint shows short surveys inside a company&rsquo;s website or app, and admins change what appears without the company redeploying. I built React page templates for surveys and adverts that add sections and actions dynamically, which raised engagement 6%. I added customer attributes to targeting so admins can pick exactly who gets surveyed, added survey state to branching logic so a survey doesn&rsquo;t have to run in a straight line, and made published surveys editable and republishable.</p></div>
+        </li>
+        <li class="job">
+          <p class="dates"><span>Jan 2021</span> <span class="to">to</span> <span>Apr 2021</span></p>
+          <div class="who"><h3>PointClickCare</h3><p>Software Engineering Intern, Order Creation</p></div>
+          <div class="what"><p>PointClickCare makes health-record software for long-term and post-acute care. On the Order Creation team I built React and TypeScript components for the order workspace, from concept design to release, and worked with other teams on the order-creation landing pages.</p></div>
         </li>
         <li class="job">
           <p class="dates"><span>Jun 2020</span> <span class="to">to</span> <span>Aug 2020</span></p>
           <div class="who"><h3>Electro Source</h3><p>Software Developer, SR&amp;ED Credit Tracker</p></div>
-          <div class="what"><p>A work management program for SR&amp;ED tax-claimable projects. Moving its infrastructure to code, with host scaling and data retention policies, saved more than $12,000 a year.</p></div>
+          <div class="what"><p>Electro Source distributes embedded development tools. SR&amp;ED is Canada&rsquo;s R&amp;D tax credit, and a claim depends on records of who did what on which project. I built the program that kept those records: it tracked eligible projects through email digests and connected to the company&rsquo;s ALM tools over SOAP to create and track tickets. I also moved its infrastructure into code, with host scaling and data-retention policies, which saved more than $12,000 a year.</p></div>
         </li>
         <li class="job">
           <p class="dates"><span>Sep 2019</span> <span class="to">to</span> <span>Dec 2019</span></p>
           <div class="who"><h3>Intelerad Medical Systems</h3><p>Software Developer Intern, Machine Learning</p></div>
-          <div class="what"><p>Neural networks that classify chest X-ray viewing angles, to automate the hanging protocol.</p></div>
+          <div class="what"><p>Intelerad makes PACS, the software radiologists use to view and read medical images. The hanging protocol decides how a study is laid out on screen, and it relies on image-header metadata that is often missing or wrong. I trained neural networks that classify a chest X-ray&rsquo;s view from the pixels instead. I also built a residual variant of YOLOv3 to find vertebrae in spine images, and made data collection in our analysis tools 45% faster with Fourier transforms and OpenCV.</p></div>
         </li>
       </ol>
     </div>
@@ -88,7 +96,8 @@
         <img src="img/af-720.webp" srcset="img/af-720.webp 720w, img/af-1280.webp 1280w" sizes="(min-width: 64rem) 32rem, calc(100vw - 2.5rem)" width="1280" height="800" loading="lazy" alt="apartment-finder: the &ldquo;What matters to you&rdquo; panel, with sliders that weight warm rent per m&sup2;, size and rooms.">
         <div class="text">
           <h3 id="h-af">apartment-finder</h3>
-          <p>Scores apartment listings out of 100 by rent, size, and the walk or bike ride to the supermarket, tram stop, pharmacy and gym. It began as a spreadsheet with some Apps Script. A worker geocodes each listing, finds the nearest places in PostGIS and asks two self-hosted OSRM routers for travel times; Flux deploys every merge to main and rolls back a release that doesn&rsquo;t come up.</p>
+          <p>Scores apartment listings out of 100 by rent, size, and the walk or bike ride to the supermarket, tram stop, pharmacy and gym. It started as a Google Sheet I used when I moved to Erfurt. Now a worker geocodes each listing, finds the nearest places in PostGIS and asks two self-hosted OSRM routers for travel times. Flux deploys every merge to main and rolls back a release that doesn&rsquo;t come up; I shipped a broken one on purpose to check.</p>
+          <p>The job queue is just a Postgres table. A listing and its job are written in the same transaction, so neither can exist without the other; with a separate broker I&rsquo;d have needed an outbox table to get the same guarantee.</p>
           <p class="stack">Go, PostgreSQL with PostGIS, OSRM, k3s, Helm, Flux</p>
           <p class="links"><a href="https://92-5-186-10.sslip.io">Live</a> <a href="https://github.com/MSJawad/apartment-finder">Source</a></p>
         </div>
@@ -99,6 +108,7 @@
         <div class="text">
           <h3 id="h-sm">synthetic-monitor</h3>
           <p>Checks services from the outside, the way a user would, and alerts when one breaks and when it recovers. HTTP, multi-step, TCP, DNS, TLS and heartbeat checks; uptime tracked against an SLO; a status page with 90 days of history. One Go process and SQLite. It pings healthchecks.io every minute, so it can&rsquo;t die quietly.</p>
+          <p>To test it, I took apartment-finder&rsquo;s API down for three minutes: one alert, one recovery, nothing else. On the same free server, one instance keeps up with 2,000 HTTP checks a second.</p>
           <p class="stack">Go, SQLite, Prometheus, ntfy</p>
           <p class="links"><a href="https://status.92-5-186-10.sslip.io">Status page</a> <a href="https://github.com/MSJawad/synthetic-monitor">Source</a></p>
         </div>
@@ -107,9 +117,7 @@
       <h3 class="also-h">Also on GitHub</h3>
       <ul class="also">
         <li><a href="https://github.com/MSJawad/mapreduce">mapreduce</a><span>Fault-tolerant MapReduce over TCP: task leases, backup attempts for slow workers, atomic output commits.</span><span class="lang">Go</span></li>
-        <li><a href="https://github.com/MSJawad/restTorrent">restTorrent</a><span>BitTorrent client with no runtime dependencies, rarest-first piece selection and a REST API.</span><span class="lang">TypeScript</span></li>
-        <li><a href="https://github.com/MSJawad/pathfinder">pathfinder</a><span>A*, Dijkstra and BFS racing through the same generated maze.</span><span class="lang">C++</span></li>
-      </ul>
+        <li><a href="https://github.com/MSJawad/restTorrent">restTorrent</a><span>BitTorrent client with no runtime dependencies, rarest-first piece selection and a REST API.</span><span class="lang">TypeScript</span></li>      </ul>
     </div>
   </section>
 
@@ -141,7 +149,7 @@
 </main>
 
 <footer>
-  <p>Updated 4 November 2026</p>
+  <p>Updated 16 December 2026</p>
 </footer>
 
 </div>
