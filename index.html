@@ -32,9 +32,9 @@
   <div class="row intro">
     <p class="label" aria-hidden="true"></p>
     <div class="body">
-      <p class="lede">Backend engineer in Erfurt, Germany. Founding engineer at MyHiringSpace since October&nbsp;2025, and before that almost two years at Amazon Web Services on Network Load Balancing and API&nbsp;Gateway.</p>
-      <p>Most of what I&rsquo;ve built is about making systems safe to change: canaries that stop a bad deploy before it spreads, a region build that went from 32 days of manual steps to 4 hours, and an evaluation framework that tells us whether a change to an LLM product made search better or worse.</p>
-      <p>I studied computational mathematics at Waterloo. On the side I build small services and run them myself; the two below are live on one free Arm server, and one of them monitors the other. I&rsquo;m looking for backend or infrastructure roles in Germany where the working language is English.</p>
+      <p class="lede">Hi! I&rsquo;m Mohammad.</p>
+      <p>I&rsquo;m a backend engineer, currently based in Erfurt, Germany. I&rsquo;m the founding engineer at MyHiringSpace, a platform that creates an ecosystem around recruiting talent. Previously, I&rsquo;ve worked on large scale distributed systems at AWS Network Load Balancing and API&nbsp;Gateway.</p>
+      <p>Computational Mathematics major at UWaterloo.</p>
     </div>
   </div>
 
@@ -47,17 +47,14 @@
           <div class="who"><h3>MyHiringSpace</h3><p>Founding Software Engineer, remote</p></div>
           <div class="what">
             <p>MyHiringSpace is a hiring platform: teams post jobs, manage applicants and go out and find candidates. I was the first engineer and built the product from the first commit. It finds candidates, scores each one against the role, surfaces how to reach them and tracks them through the pipeline. I own the architecture and the technical roadmap, and took it to paying customers.</p>
-            <p>With an LLM product, any change to a model or a prompt can quietly make results worse. So before optimizing anything, I built a framework that measures search quality, and changes go through it. That&rsquo;s how LLM cost per search came down 74% while overall accuracy went up.</p>
           </div>
         </li>
         <li class="job">
           <p class="dates"><span>Jan 2023</span> <span class="to">to</span> <span>Oct 2024</span></p>
           <div class="who"><h3>Amazon Web Services</h3><p>Software Development Engineer</p></div>
           <div class="what">
-            <p><span class="runin">Network Load Balancing.</span> Network Load Balancer is AWS&rsquo;s layer-4 load balancer. It runs on Hyperplane, the same platform behind NAT Gateway and PrivateLink. A customer&rsquo;s change only counts once it reaches the dataplane, so I built connectivity canaries that test that path continuously from the outside and publish availability and propagation metrics. Deployments roll back automatically when the canaries fail, and the blast radius of new deployments dropped 13%.</p>
-            <p>The dataplane processes packets with DPDK, which bypasses the kernel, so tcpdump can&rsquo;t see the traffic. I added packet capture to the main routing process so operators can inspect live traffic during an investigation. Deallocating capacity used to happen one server at a time, so I built placement controls that let it run concurrently and safely.</p>
-            <p><span class="runin">API Gateway.</span> API Gateway is a Tier&nbsp;1 AWS service, and every new region has to build it. That used to take an engineer 32 days of manual steps. I chained the steps into workflows, moved the resources still built by hand into CDK, and turned several of our disaster runbooks, the manual procedures for when the service fails, into automation. A region build now takes 4 hours.</p>
-            <p>The service keeps records for its fleet in tables that roll over, and at each rollover the whole fleet hit the new table at once and got throttled. I prewarmed the cache before the switch and added exponential jitter to spread the requests out, which cut peak transactions 28%.</p>
+            <p><span class="runin">Network Load Balancing.</span> I was on the Network Load Balancer team. NLB is AWS&rsquo;s layer-4 load balancer, a Tier&nbsp;1 service that runs on Hyperplane, the same fleet of dataplane nodes behind NAT Gateway and PrivateLink. My work was on how that fleet behaves as a distributed system. I measured how configuration propagates from the control plane out to the dataplane, which cut the blast radius of deployments by 13%. I made capacity deallocation run concurrently across servers instead of one at a time. And I built capture of live traffic straight from the dataplane&rsquo;s packet-processing processes.</p>
+            <p><span class="runin">API Gateway.</span> Before that I was on the API Gateway team, also Tier&nbsp;1, working on the service&rsquo;s fleet across regions. I automated the region build, a chain of interdependent workflows that took 32 days by hand and now takes 4 hours. I also fixed a thundering-herd problem: when a table rolled over, the whole fleet hit the new one at once. Cache prewarming and exponential jitter spread that load out and cut peak transactions by 28%.</p>
           </div>
         </li>
         <li class="job">
